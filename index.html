@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Phone Packages for SMBs</title>
+  <style>
+    :root{
+      --bg: #f5f6f7;
+      --card: #ffffff;
+      --text: #0f1115;
+      --muted: #6b7280;
+      --accent: #22c55e; /* green color */
+      --accent-ghost: #dcfce7;
+      --ring: rgba(34,197,94,0.35);
+      --radius: 16px;
+      --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+      --shadow-md: 0 10px 30px rgba(0,0,0,0.08);
+      --gap: 20px;
+      --transition: 220ms cubic-bezier(.21,.9,.31,1);
+      --maxw: 1180px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font:16px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Inter,system-ui,"Helvetica Neue",Arial;
+      color:var(--text);
+      background:linear-gradient(180deg,#fff 0%,var(--bg) 100%);
+    }
+    .wrap{max-width:var(--maxw);margin:0 auto;padding:clamp(16px,2vw,32px);}    
+    header{display:grid;place-items:center;padding:24px 0 10px;}
+    .title{font-weight:700;font-size:clamp(28px,4vw,44px);text-align:center;}
+    .subtitle{margin-top:6px;color:var(--muted);text-align:center;}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--gap);margin-top:28px;}
+    .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow-sm);overflow:hidden;border:1px solid rgba(0,0,0,0.06);cursor:pointer;transition:transform var(--transition),box-shadow var(--transition);}    
+    .card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);}    
+    .card-media{aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;background:#f7f8fa;}
+    .card-media img{max-width:88%;max-height:88%;object-fit:contain;}
+    .card-body{padding:14px 16px;}
+    .model{text-align:center;font-weight:600;}
+
+    .modal{position:fixed;inset:0;display:grid;place-items:center;background:rgba(0,0,0,0.4);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity var(--transition);z-index:40;}
+    .modal[open]{opacity:1;pointer-events:auto;}
+    .sheet{width:min(980px,100%);max-height:92vh;background:var(--card);border-radius:20px;overflow:hidden;display:grid;grid-template-columns:1.2fr 1fr;}
+    @media(max-width:860px){.sheet{grid-template-columns:1fr;}}
+    .media-col{display:grid;place-items:center;background:#f3f4f6;}
+    .media-col img{max-width:90%;max-height:70vh;object-fit:contain;}
+    .content-col{padding:20px;display:flex;flex-direction:column;gap:14px;}
+    .sheet-head{display:flex;justify-content:space-between;align-items:center;}
+    .section{display:flex;flex-direction:column;gap:10px;}
+    .options{display:flex;flex-wrap:wrap;gap:10px;}
+    .opt{padding:10px 14px;border-radius:12px;border:1px solid #ccc;cursor:pointer;}
+    .opt.selected{border-color:var(--accent);background:var(--accent-ghost);}
+
+    .sheet-footer{margin-top:auto;display:flex;justify-content:center;align-items:center;}
+    .btn{padding:10px 16px;border-radius:12px;border:none;cursor:pointer;font-weight:600;}
+    .btn.primary{background:var(--accent);color:#fff;}
+
+    .overlay{position:fixed;inset:0;background:rgba(255,255,255,0.9);display:grid;place-items:center;z-index:100;opacity:0;pointer-events:none;transition:opacity .3s, transform .3s;transform:scale(0.98);}    
+    .overlay.show{opacity:1;pointer-events:auto;transform:scale(1);}    
+    .tick{width:120px;height:120px;}
+    .tick circle{stroke:var(--accent);stroke-width:4;fill:none;opacity:.25;}
+    .tick path{stroke:var(--accent);stroke-width:6;fill:none;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;animation:draw .7s forwards .15s;}
+    @keyframes draw{to{stroke-dashoffset:0;}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1 class="title">Phone Packages for SMBs</h1>
+      <p class="subtitle"></p>
+    </header>
+    <section class="grid">
+      <article class="card" data-model="iPhone 15 Pro" data-img="1.jpeg">
+        <div class="card-media"><img src="1.jpeg" alt=""></div>
+        <div class="card-body"><h3 class="model">iPhone 15 Pro</h3></div>
+      </article>
+      <article class="card" data-model="iPhone 15" data-img="2.jpeg">
+        <div class="card-media"><img src="2.jpeg" alt=""></div>
+        <div class="card-body"><h3 class="model">iPhone 15</h3></div>
+      </article>
+      <article class="card" data-model="iPhone 14 Pro" data-img="3.jpeg">
+        <div class="card-media"><img src="3.jpeg" alt=""></div>
+        <div class="card-body"><h3 class="model">iPhone 14 Pro</h3></div>
+      </article>
+      <article class="card" data-model="iPhone 14" data-img="4.jpeg">
+        <div class="card-media"><img src="4.jpeg" alt=""></div>
+        <div class="card-body"><h3 class="model">iPhone 14</h3></div>
+      </article>
+      <article class="card" data-model="iPhone 13" data-img="5.jpeg">
+        <div class="card-media"><img src="5.jpeg" alt=""></div>
+        <div class="card-body"><h3 class="model">iPhone 13</h3></div>
+      </article>
+      <article class="card" data-model="iPhone SE" data-img="6.jpeg">
+        <div class="card-media"><img src="6.jpeg" alt=""></div>
+        <div class="card-body"><h3 class="model">iPhone SE</h3></div>
+      </article>
+    </section>
+  </div>
+
+  <dialog class="modal" id="modal">
+    <div class="sheet">
+      <div class="media-col"><img id="modal-image" alt=""></div>
+      <div class="content-col">
+        <div class="sheet-head">
+          <h2 id="modal-title">Model</h2>
+          <button id="closeBtn" aria-label="Close">X</button>
+        </div>
+        <section class="section">
+          <h4>Storage</h4>
+          <div class="options" id="memOptions">
+            <button class="opt" data-group="memory" data-value="128GB">128GB</button>
+            <button class="opt" data-group="memory" data-value="256GB">256GB</button>
+            <button class="opt" data-group="memory" data-value="512GB">512GB</button>
+          </div>
+        </section>
+        <section class="section">
+          <h4>SIM</h4>
+          <div class="options" id="simOptions">
+            <button class="opt" data-group="sim" data-value="eSIM">eSIM</button>
+            <button class="opt" data-group="sim" data-value="physical SIM">physical SIM</button>
+            <button class="opt" data-group="sim" data-value="dual SIM">dual SIM</button>
+          </div>
+        </section>
+        <!-- Footer simplified: only one button "Read more" -->
+        <div class="sheet-footer">
+          <button class="btn primary" id="readMore">Read more</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="overlay" id="successOverlay">
+    <div>
+      <svg class="tick" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26"/><path d="M18 34 L28 44 L46 22"/></svg>
+      <h2></h2>
+    </div>
+  </div>
+
+  <script>
+    const modal=document.getElementById("modal");
+    const modalTitle=document.getElementById("modal-title");
+    const modalImg=document.getElementById("modal-image");
+    const closeBtn=document.getElementById("closeBtn");
+    const successOverlay=document.getElementById("successOverlay");
+    const readMoreBtn=document.getElementById("readMore");
+
+    const state={model:null,img:null,memory:null,sim:null};
+
+    // Open modal on card click
+    document.querySelectorAll(".card").forEach(card=>{
+      card.addEventListener("click",()=>{
+        state.model=card.dataset.model;
+        state.img=card.dataset.img;
+        modalTitle.textContent=state.model;
+        modalImg.src=state.img;
+        state.memory=null;state.sim=null;
+        document.querySelectorAll('.opt').forEach(b=>b.classList.remove('selected'));
+        modal.showModal();
+      });
+    });
+
+    // Option selectors
+    document.querySelectorAll(".opt").forEach(opt=>{
+      opt.addEventListener("click",()=>{
+        const group=opt.dataset.group;
+        document.querySelectorAll(`.opt[data-group="${group}"]`).forEach(b=>b.classList.remove("selected"));
+        opt.classList.add("selected");
+        state[group]=opt.dataset.value;
+      });
+    });
+
+    // Close button
+    closeBtn.onclick=()=>modal.close();
+
+    // Read more -> show animated tick overlay centered
+    readMoreBtn.onclick=()=>{
+      modal.close();
+      successOverlay.classList.add("show");
+      setTimeout(()=>successOverlay.classList.remove("show"), 1200);
+    };
+  </script>
+</body>
+</html>
